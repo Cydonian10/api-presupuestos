@@ -1,0 +1,4 @@
+@host = http://localhost:5293
+
+GET {{host}}/tareas/
+Accept: application/json

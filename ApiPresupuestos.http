@@ -1,6 +1,9 @@
 @ApiPresupuestos_HostAddress = http://localhost:5293
 
-GET {{ApiPresupuestos_HostAddress}}/weatherforecast/
+### Contrato de la API en desarrollo
+GET {{ApiPresupuestos_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
+### Ver http/Tarea para las solicitudes individuales del CRUD
+GET {{ApiPresupuestos_HostAddress}}/tareas/
+Accept: application/json

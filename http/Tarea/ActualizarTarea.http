@@ -1,0 +1,11 @@
+@host = http://localhost:5293
+@id = 1
+
+PUT {{host}}/tareas/{{id}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "titulo": "Revisar el presupuesto mensual",
+  "completada": true
+}

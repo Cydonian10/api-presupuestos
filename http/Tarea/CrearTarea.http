@@ -1,0 +1,9 @@
+@host = http://localhost:5293
+
+POST {{host}}/tareas/
+Accept: application/json
+Content-Type: application/json
+
+{
+  "titulo": "Revisar el presupuesto mensual"
+}
