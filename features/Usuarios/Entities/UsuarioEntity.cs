@@ -17,4 +17,7 @@ public class Usuario : IdentityUser
     /// <summary>Apellido materno del usuario.</summary>
     [MaxLength(100)]
     public string? ApellidoMaterno { get; set; }
+
+    /// <summary>Fecha de nacimiento del usuario.</summary>
+    public DateOnly? FechaNacimiento { get; set; }
 }

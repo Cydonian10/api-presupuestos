@@ -1,0 +1,19 @@
+@host = http://localhost:5293
+
+### Solicitar código de recuperación
+POST {{host}}/auth/forgotPassword
+Content-Type: application/json
+
+{
+  "email": "usuario@ejemplo.com"
+}
+
+### Restablecer contraseña con el código recibido
+POST {{host}}/auth/resetPassword
+Content-Type: application/json
+
+{
+  "email": "usuario@ejemplo.com",
+  "resetCode": "reemplazar_con_codigo",
+  "newPassword": "NuevaClaveSegura123!"
+}

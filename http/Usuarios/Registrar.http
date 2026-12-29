@@ -1,0 +1,11 @@
+@host = http://localhost:5293
+
+### Registrar usuario con correo y contraseña
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "usuario@ejemplo.com",
+  "password": "ClaveSegura123!",
+  "nombres": "Gabriel"
+}

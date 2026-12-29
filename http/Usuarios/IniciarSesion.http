@@ -1,0 +1,10 @@
+@host = http://localhost:5293
+
+### Iniciar sesión y recibir tokens
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@ejemplo.com",
+  "password": "ClaveSegura123!"
+}

@@ -1,0 +1,14 @@
+@host = http://localhost:5293
+@userId = reemplazar_con_id
+@code = reemplazar_con_codigo
+
+### Confirmar correo con los datos recibidos
+GET {{host}}/auth/confirmEmail?userId={{userId}}&code={{code}}
+
+### Solicitar nuevamente el correo de confirmación
+POST {{host}}/auth/resendConfirmationEmail
+Content-Type: application/json
+
+{
+  "email": "usuario@ejemplo.com"
+}

@@ -1,0 +1,21 @@
+@host = http://localhost:5293
+@accessToken = reemplazar_con_access_token
+
+### Cambiar correo
+POST {{host}}/auth/manage/info
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "newEmail": "nuevo@ejemplo.com"
+}
+
+### Cambiar contraseña
+POST {{host}}/auth/manage/info
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "oldPassword": "ClaveSegura123!",
+  "newPassword": "NuevaClaveSegura123!"
+}

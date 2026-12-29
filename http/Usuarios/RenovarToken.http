@@ -1,0 +1,10 @@
+@host = http://localhost:5293
+@refreshToken = reemplazar_con_refresh_token
+
+### Renovar los tokens recibidos al iniciar sesión
+POST {{host}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}

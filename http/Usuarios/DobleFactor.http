@@ -1,0 +1,9 @@
+@host = http://localhost:5293
+@accessToken = reemplazar_con_access_token
+
+### Consultar la configuración de doble factor
+POST {{host}}/auth/manage/2fa
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{}
