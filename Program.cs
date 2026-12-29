@@ -8,6 +8,14 @@ using MinimalNow.Database;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+
+var origenesPermitidos = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy => policy
+        .WithOrigins(origenesPermitidos)
+        .AllowAnyHeader()
+        .AllowAnyMethod()));
+
 builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<Usuario>(options => options.User.RequireUniqueEmail = true)
     .AddRoles<IdentityRole>()
@@ -34,6 +42,8 @@ builder.Services.AddScoped<IEliminarTareaUseCase, EliminarTareaUseCase>();
 
 var app = builder.Build();
 
+await InicializadorRoles.InicializarAsync(app.Services, app.Configuration, app.Lifetime.ApplicationStopping);
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -42,6 +52,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseCors();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
