@@ -1,4 +1,5 @@
 using ApiPresupuestos.Features.Tareas;
+using ApiPresupuestos.Features.Usuarios;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using MinimalNow.Database;
@@ -6,6 +7,9 @@ using MinimalNow.Database;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+builder.Services.AddAuthorization();
+builder.Services.AddIdentityApiEndpoints<Usuario>(options => options.User.RequireUniqueEmail = true)
+    .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddProblemDetails();
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -32,5 +36,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapGroup("/auth").MapIdentityApi<Usuario>();
 app.MapTareasEndpoints();
 app.Run();
