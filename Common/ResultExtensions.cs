@@ -20,6 +20,7 @@ public static class ResultExtensions
 
     var (estado, titulo) = error.Tipo switch
     {
+      TipoError.NoAutenticado => (StatusCodes.Status401Unauthorized, "No autenticado"),
       TipoError.NoEncontrado => (StatusCodes.Status404NotFound, "Recurso no encontrado"),
       TipoError.Conflicto => (StatusCodes.Status409Conflict, "Conflicto con el estado del recurso"),
       _ => throw new ArgumentOutOfRangeException(nameof(error))

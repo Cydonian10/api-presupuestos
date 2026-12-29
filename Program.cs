@@ -18,6 +18,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<IObtenerPerfilUseCase, ObtenerPerfilUseCase>();
+builder.Services.AddScoped<IActualizarPerfilUseCase, ActualizarPerfilUseCase>();
+builder.Services.AddScoped<IValidator<ActualizarPerfilDto>, ActualizarPerfilValidator>();
 builder.Services.AddScoped<IRegistrarUsuarioUseCase, RegistrarUsuarioUseCase>();
 builder.Services.AddScoped<IValidator<RegistrarUsuarioDto>, RegistrarUsuarioValidator>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();

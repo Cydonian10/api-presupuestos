@@ -9,4 +9,4 @@ public record Error(string Codigo, string Mensaje, TipoError Tipo, IDictionary<s
     new("Solicitud.Invalida", "Revisa los campos indicados.", TipoError.Validacion, resultado.ToDictionary());
 }
 
-public enum TipoError { Validacion, NoEncontrado, Conflicto }
+public enum TipoError { Validacion, NoEncontrado, Conflicto, NoAutenticado }

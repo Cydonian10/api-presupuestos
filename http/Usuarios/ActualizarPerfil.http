@@ -1,0 +1,15 @@
+@host = http://localhost:5293
+@accessToken = CfDJ8CFbhC0KEtBCkqHLfBhT7N_qklxHDc-ixiWdOJwlSUXPxiisfvgecpSuIKouUvBkvZdyCibVx_SkqioY1s2DF9aRXEMgBdEjGcKq69U1FN_xivAc_WiEFZgGm7QU0HfU1JNpvqOnNnpt_crEYffSmgw1x7D8XEJ8XL4yLQcqkq6nmvWeCQQRph5uxZAmKgOFsE8blpR0OX9DWervvwfulEHsifdpi4kDedfPNLLZS-Z9aIrAEbCJ144_mGvlhUGIs8PQsebSYjtAjlSpvA1ppcgkkgfG5hr-9g7qZcQBsHGT0Q505zNilkXIYBuFd7aQlZbOxt2ysImm5vgURk_3KTKpcIVq_lPwAyMdp2SX60PSuLXdijmGAg_R7TixzsIBguWHZLFLw1J-dK2NUQz9TM6Ln9gY4Ck0fpkq-6k60Cj6wzQarRxvsBDbj6MuWVXxV---R2o410s2wk12H1luH1qkqaOaQbFY1qvHJXkHlXkXPoxGtecmny_x2krG0UKt_J0ez2SW4Zqdy-TtJriolEr3iZILAZnPkazKoeNST08t884-01TQiq570gd4mn-Lcct5Ketqh6HZ4tBVlCUHUPS5L_GbATe25m3yMLgwIS6yEJRsTyUXVyuTYy5nPAffWS9onewWdGGCeSidYFfnJ_Cj4BO_rmXbvbC6boXI5hkFASuyPgwBrfvk1l2ShSVBiQigeHoERmGXTmw5c6b_sf8
+
+### Actualizar los datos personales del usuario autenticado
+PUT {{host}}/auth/profile
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nombres": "Gabriel",
+  "apellidoPaterno": "Vásquez",
+  "apellidoMaterno": "García",
+  "fechaNacimiento": "1997-01-13"
+}

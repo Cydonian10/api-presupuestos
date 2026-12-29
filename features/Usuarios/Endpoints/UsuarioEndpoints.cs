@@ -60,6 +60,26 @@ public static class UsuarioEndpoints
         .Produces<PerfilUsuarioDto>(200)
         .Produces(401);
 
+        grupo.MapPut("/profile", async (
+            ClaimsPrincipal principal, ActualizarPerfilDto dto, IValidator<ActualizarPerfilDto> validator,
+            IActualizarPerfilUseCase caso, CancellationToken ct) =>
+        {
+            var validacion = await validator.ValidateAsync(dto, ct);
+            if (!validacion.IsValid)
+                return Error.Validacion(validacion).ToProblemDetails();
+
+            var resultado = await caso.EjecutarAsync(principal, dto, ct);
+            return resultado.ToHttpResult(perfil => TypedResults.Ok(perfil));
+        })
+        .RequireAuthorization()
+        .WithTags("Usuarios")
+        .WithName("ActualizarPerfilUsuario")
+        .WithSummary("Actualiza los datos personales del usuario autenticado")
+        .Produces<PerfilUsuarioDto>(200)
+        .ProducesValidationProblem()
+        .ProducesProblem(401)
+        .ProducesProblem(409);
+
         return grupo;
     }
 }

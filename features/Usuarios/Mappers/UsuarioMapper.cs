@@ -10,6 +10,14 @@ public static class UsuarioMapper
         Nombres = dto.Nombres.Trim()
     };
 
+    public static void Actualizar(this Usuario usuario, ActualizarPerfilDto dto)
+    {
+        usuario.Nombres = dto.Nombres.Trim();
+        usuario.ApellidoPaterno = string.IsNullOrWhiteSpace(dto.ApellidoPaterno) ? null : dto.ApellidoPaterno.Trim();
+        usuario.ApellidoMaterno = string.IsNullOrWhiteSpace(dto.ApellidoMaterno) ? null : dto.ApellidoMaterno.Trim();
+        usuario.FechaNacimiento = dto.FechaNacimiento;
+    }
+
     public static PerfilUsuarioDto ToDtoProfile(this Usuario usuario, IEnumerable<string> roles)
     {
         return new PerfilUsuarioDto(
